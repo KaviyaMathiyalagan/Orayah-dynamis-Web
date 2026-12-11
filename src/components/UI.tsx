@@ -1,13 +1,32 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { usePrefersReducedMotion } from '../lib/motionPreference'
 import { ArrowUpRight, X } from 'lucide-react'
 
-export function Brand({ compact = false }: { compact?: boolean }) {
-  return <span className={`brand ${compact ? 'brand-compact' : ''}`}>
-    <svg className="brand-mark" viewBox="0 0 48 45" fill="none" aria-hidden="true"><path d="M1 39 18.8 6h9.7L10.7 39H1Z" fill="currentColor"/><path d="m23.1 20.4 5.2-9.6L44 39H33.1l-10-18.6Z" fill="currentColor"/><path d="M16.4 39 22 28.6h4.3L32 39H16.4Z" fill="currentColor"/></svg>
-    <span className="brand-type"><strong>ORAYAH</strong><small>DYNAMIS</small></span>
+export function Brand({ compact = false, surface = 'green' }: { compact?: boolean; surface?: 'green' | 'white' }) {
+  const mount = useRef<HTMLSpanElement>(null)
+  const endReveal = useRef(0)
+  const [phase, setPhase] = useState<'waiting' | 'reveal' | 'rest'>('waiting')
+  const reduced = usePrefersReducedMotion()
+  useEffect(() => {
+    const el = mount.current
+    if (!el || reduced || phase !== 'waiting' || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setPhase('reveal'); observer.disconnect() }
+    }, { threshold: .2 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [phase, reduced])
+  const moving = !reduced && phase === 'reveal'
+  useEffect(() => () => window.clearTimeout(endReveal.current), [])
+  return <span ref={mount} className={`brand official-brand ${compact ? 'brand-compact' : ''}`}>
+    <span className="official-brand-plaque"><span className="official-brand-art"><img width={864} height={240} draggable={false} decoding="async"
+      src={`/brand/orayah-${moving ? 'reveal-' : ''}on-${surface}.png`}
+      alt="ORAYAH — Reduce • Generate • Optimise • Store • Empower"
+      onLoad={() => { if (moving && !endReveal.current) endReveal.current = window.setTimeout(() => setPhase('rest'), 1240) }}
+      onError={e => { if (moving) setPhase('rest'); else if (!e.currentTarget.src.endsWith('/brand/orayah-official.png')) e.currentTarget.src = '/brand/orayah-official.png' }}/>
+    </span></span>
   </span>
 }
 

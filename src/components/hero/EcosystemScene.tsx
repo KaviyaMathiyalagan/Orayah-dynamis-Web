@@ -1,6 +1,6 @@
 import { Component, useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer } from '@react-three/drei'
+import { Environment, Lightformer, useTexture } from '@react-three/drei'
 import * as T from 'three'
 import { createEnergyModel } from './energyModel'
 
@@ -23,7 +23,8 @@ function Maquette({ motionState, compact, reduced, paused, visible, label, onRea
     const context=atlas.getContext(),debug=context.getExtension('WEBGL_debug_renderer_info')
     return !!debug && /swiftshader|llvmpipe|software/i.test(context.getParameter(debug.UNMASKED_RENDERER_WEBGL))
   }, [atlas])
-  const model = useMemo(() => createEnergyModel(compact,economy,view), [compact,economy,view])
+  const [officialLogo, darkSurfaceLogo] = useTexture(['/brand/orayah-on-white.png', '/brand/orayah-on-green.png'])
+  const model = useMemo(() => createEnergyModel(compact,economy,view,officialLogo,darkSurfaceLogo), [compact,economy,view,officialLogo,darkSurfaceLogo])
   const rig = useRef<T.Group>(null)
   const moving = useRef<T.InstancedMesh>(null)
   const invalidate = useThree(s => s.invalidate)

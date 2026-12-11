@@ -18,7 +18,7 @@ function surface(w: number, h: number, draw: (c: CanvasRenderingContext2D) => vo
   return t
 }
 
-export function createEnergyModel(compact: boolean, economy = false, view: 'ecosystem' | 'lumen' | 'tamid' | 'grid' = 'ecosystem') {
+export function createEnergyModel(compact: boolean, economy: boolean, view: 'ecosystem' | 'lumen' | 'tamid' | 'grid', officialLogo: T.Texture, darkSurfaceLogo: T.Texture) {
   let seed = 29407
   const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296 }
   const root = new T.Group()
@@ -59,10 +59,9 @@ export function createEnergyModel(compact: boolean, economy = false, view: 'ecos
     const m = keep(new T.MeshStandardMaterial({ map: keep(t), transparent: true, roughness: .6, metalness: .12, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }))
     put(plane, m, ...pos, w, h, 1, flat ? -PI/2 : 0, angle, 0, false)
   }
-  const nameplate = (title: string, detail: string, color: string, brand = false) => surface(768, 144, c => {
+  const nameplate = (title: string, detail: string, color: string) => surface(768, 144, c => {
     c.fillStyle = color
-    if (brand) { c.save(); c.translate(7, 19); c.scale(2.25, 2.25); c.fill(new Path2D('M1 39 18.8 6H28.5L10.7 39ZM23.1 20.4 28.3 10.8 44 39H33.1ZM16.4 39 22 28.6H26.3L32 39Z')); c.restore() }
-    const x = brand ? 128 : 8
+    const x = 8
     c.font = '600 61px Arial, sans-serif'; c.fillText(title, x, 81)
     c.font = '500 20px Arial, sans-serif'; c.fillText(detail.split('').join(' '), x+2, 119)
   })
@@ -90,7 +89,15 @@ export function createEnergyModel(compact: boolean, economy = false, view: 'ecos
   for(let i=0;i<20;i++) { const x=-5.9+i*.62; box(x,-.34,4.725,.009,.14,.01,dark); if(i%3===0) box(x,-.13,4.74,.12,.012,.014,metal) }
   for(let i=0;i<14;i++) box(6.435,-.34,-4.15+i*.63,.008,.14,.012,dark)
   box(2.91,-.34,4.731,2.9,.17,.014,dark)
-  decal(nameplate('ORAYAH DYNAMIS','ECOSYSTEM  /  OD—01','#c1cec4'),[2.94,-.34,4.744],2.44,.15)
+  if (view === 'ecosystem') {
+    const plate = surface(1464, 90, c => {
+      const image = darkSurfaceLogo.image as HTMLImageElement
+      const width = 80 * image.naturalWidth / image.naturalHeight
+      c.drawImage(image, 5, 5, width, 80)
+      c.fillStyle = '#c1cec4'; c.font = '500 29px Arial, sans-serif'; c.fillText('ECOSYSTEM  /  OD—01', width + 36, 56)
+    })
+    decal(plate,[2.94,-.34,4.744],2.44,.15)
+  }
   // A real cylindrical contact shadow, feathered out onto the surrounding studio floor.
   const shadowTex=keep(surface(256,256,c=>{ const g=c.createRadialGradient(128,128,15,128,128,128); g.addColorStop(0,'rgba(0,0,0,.93)');g.addColorStop(.60,'rgba(0,0,0,.68)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,256,256) }))
   const shadow=keep(new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.56}))
@@ -145,7 +152,10 @@ export function createEnergyModel(compact: boolean, economy = false, view: 'ecos
   box(hx-.98,1.04,fz,.95,1.23,.036,shell,true)
   for(let i=0;i<18;i++)box(hx-1.39+i*.048,1.035,fz+.038,.019,1.14,.059,zinc,true)
   box(hx+.28,.96,fz+.005,1.36,1.13,.04,pearl,true)
-  decal(nameplate('ORAYAH','D Y N A M I S','#344941',true),[hx+.37,1.24,fz+.029],1.31,.27)
+  if (view === 'ecosystem' || view === 'grid') {
+    const mark = officialLogo.clone(); mark.colorSpace = T.SRGBColorSpace; mark.anisotropy = 4; mark.needsUpdate = true
+    decal(mark,[hx+.28,1.22,fz+.029],1.31,1.31*240/864)
+  }
   for(let i=0;i<8;i++)box(hx+.27,.57+i*.043,fz+.032,1.08,.018,.013,zinc)
   box(hx+1.26,1.02,fz+.005,.52,1.22,.04,zinc,true);box(hx+1.28,1.07,fz+.027,.43,1.08,.012,shell)
   box(hx+1.17,1.11,fz+.047,.023,.18,.04,metal,true);box(hx+1.31,1.42,fz+.042,.21,.055,.014,statusGreen)

@@ -26,7 +26,7 @@ export function Header() {
     return () => { window.removeEventListener('scroll',update);document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key) }
   }, [])
   return <header ref={ref} className={`site-header od-masthead ${scrolled || mobile ? 'is-solid' : ''}`} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget as Node))setMobile(false)}}>
-    <div className="page-shell header-inner"><a className="brand-home" href="#home" aria-label="ORAYAH DYNAMIS home" onClick={()=>setMobile(false)}><Brand/></a>
+    <div className="page-shell header-inner"><a className="brand-home" href="#home" aria-label="ORAYAH DYNAMIS home" onClick={()=>setMobile(false)}><Brand surface={scrolled || mobile ? 'white' : 'green'}/></a>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(([name,id])=><a key={id} href={`#${id}`} className={`nav-link ${active===id ? 'is-current' : ''}`} aria-current={active===id?'location':undefined}>{name}</a>)}</nav>
       <div className="header-actions"><button ref={menuButton} className="mobile-toggle" aria-label={mobile?'Close navigation':'Open navigation'} aria-expanded={mobile} aria-controls="mobile-navigation" onClick={()=>setMobile(!mobile)}>{mobile?<X size={21}/>:<Menu size={21}/>}</button></div>
     </div>

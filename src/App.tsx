@@ -9,8 +9,10 @@ import { Applications, Footer, ProblemDetails, Process, Solution, Sustainability
 import { Architecture, Diagram } from './components/Architecture'
 import { ModelPlate } from './components/ModelPlate'
 import { Mentor } from './components/Mentor'
+import { team } from './lib/teamPortfolio'
 import { Eyebrow, Modal } from './components/UI'
 import { goTo, systems, type NodeKey, type SystemKey } from './lib/content'
+import './styles/official-brand.css'
 
 type OpenDialog = { kind: 'system'; key: SystemKey } | { kind: 'architecture' } | null
 
@@ -81,7 +83,7 @@ function App() {
         <Architecture onInspect={key => { setNode(key); goTo('flow-map') }}/>
         <Applications onPriority={() => { selectStep(6); goTo('process') }}/>
         <Sustainability/>
-        <Team/>
+        <Team members={team}/>
         <Mentor/>
       </main>
       <Footer/>

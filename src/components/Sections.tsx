@@ -5,6 +5,7 @@ import { aboutItems, applications, benefits, processSteps, systems, type SystemK
 import { Brand, Eyebrow, Reveal, RoundArrow } from './UI'
 import { usePrefersReducedMotion } from '../lib/motionPreference'
 import { TeamPortrait } from './TeamPortrait'
+import type { TeamMember } from '../lib/teamPortfolio'
 import '../styles/chapter-explorers.css'
 
 export function Systems({ onSelect }: { onSelect: (key: SystemKey) => void }) {
@@ -99,18 +100,12 @@ export function Sustainability() {
   return <section id="sustainability" aria-label="Impact & Sustainability" className="sustainability-section section-space"><div className="page-shell"><Reveal><div className="section-heading"><div><Eyebrow>Impact & sustainability</Eyebrow><h2>A longer view of energy.</h2></div><p>Environmental and social benefits the ecosystem is designed to pursue.</p></div></Reveal><div className="benefits-grid">{benefits.map((b, i) => <Reveal key={b.title} delay={i*.05}><article className="benefit"><div className="benefit-top"><span><b.icon size={25} strokeWidth={1.5}/></span><small>0{i+1}</small></div><h3>{b.title}</h3><p>{b.text}</p></article></Reveal>)}</div><p className="intent-note"><CircleDot size={14}/>Intended outcomes, not measured results. Impact will need to be evaluated through future prototypes and community trials.</p></div></section>
 }
 
-const team = [
-  {driveId: 'r3', name: 'Wordson Jayakumar', role: 'Power Electronics Engineer', qualification: 'M.E', department: 'EEE', specialization: 'Power Electronics & Drives', institution: 'Government College of Technology', image: 'wordson-jayakumar', width: 1213, height: 1213},
-  {driveId: 'r2', name: 'Kaviya S', role: 'Energy Storage Engineer', qualification: 'M.E', department: 'EEE', specialization: 'Power Electronics & Drives', institution: 'Government College of Technology', image: 'kaviya-s', width: 1095, height: 1437},
-  {driveId: 'r1', name: 'Kaviya Mathiyalagan', role: 'Software & AI Engineer', qualification: 'B.E', department: 'CSE', institution: 'Sri Ramakrishna Institute of Technology', image: 'kaviya-mathiyalagan', width: 521, height: 642},
-]
-
-export function Team() {
-  return <section id="team" className="section-space bg-[#f4f6f4]" aria-label="Our Team"><div className="page-shell">
+export function Team({ members }: { members: TeamMember[] }) {
+  return <section id="team" className="engineering-team section-space bg-[#f4f6f4]" aria-label="Our Team"><div className="page-shell">
     <Reveal><div className="section-heading"><div><Eyebrow>Our team</Eyebrow><h2>NEW CREATION BEZER</h2></div><p>Meet the team developing<br/>the Community Energy Ecosystem.</p></div></Reveal>
-    <div className="portrait-series grid gap-x-6 gap-y-9 md:grid-cols-3">{team.map((person,index)=><Reveal key={person.driveId} delay={index*.07}>
-      <figure className="group relative" data-drive-id={person.driveId}><TeamPortrait person={person}/>
-        <figcaption className="mt-5 flex items-start justify-between gap-3 border-t border-[#c6d3c5] pt-4"><div><p className="little-label text-[#627760]">ORAYAH DYNAMIS</p><h3 className="mt-2 text-[clamp(1.25rem,1.8vw,2rem)] leading-tight font-medium tracking-[-.045em]" style={person.driveId === 'r1' ? { wordSpacing: '0.12em' } : undefined}>{person.name}</h3><p className="mt-2 text-[13px] text-[#586b59]">{person.role}</p></div><span aria-hidden="true" className="pt-1 font-mono text-[10px] tracking-widest text-[#71856d]">0{index+1}</span></figcaption>
+    <div className="portrait-series grid gap-x-6 gap-y-9 md:grid-cols-3">{members.map((person,index)=><Reveal key={person.driveId} delay={index*.07}>
+      <figure className="member-profile-card group relative" data-drive-id={person.driveId}><TeamPortrait person={person}/>
+        <figcaption><div className="member-card-meta"><span>{person.responsibility}</span><span className="shrink-0" aria-hidden="true">0{index+1} / 03</span></div><h3 style={person.driveId === 'r1' ? { wordSpacing: '0.12em' } : undefined}>{person.name}</h3><p>{person.role}</p><span className="member-card-action" aria-hidden="true">View Profile <ArrowUpRight size={15}/></span></figcaption>
       </figure>
     </Reveal>)}</div>
   </div></section>

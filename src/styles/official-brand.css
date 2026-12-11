@@ -1,0 +1,11 @@
+/* The existing relief and its reveal have genuine alpha, including the spaces
+   inside the lettering. Padding preserves the original placement without a plate. */
+.brand.official-brand{display:inline-flex;align-items:center;vertical-align:middle;width:clamp(190px,15.5vw,235px);flex:none;line-height:0;perspective:760px;isolation:isolate}
+.official-brand-plaque{position:relative;display:block;width:100%;padding:5px 10px 6px;border:0;background:transparent;box-shadow:none;transform-origin:center;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.official-brand-art{position:relative;display:block;width:100%;aspect-ratio:18/5;background:transparent}
+.official-brand-art>img{display:block;width:100%;height:100%;object-fit:contain;background:transparent;user-select:none;-webkit-user-drag:none}
+.footer-top .official-brand{width:clamp(185px,14.3vw,218px)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){a:hover>.official-brand .official-brand-plaque,a:focus-visible>.official-brand .official-brand-plaque{transform:rotateY(-2.2deg) rotateX(1.1deg) translateZ(1px)}}
+@media(max-width:1180px){.brand.official-brand{width:183px}.official-brand-plaque{padding:5px 8px}.footer-top .official-brand{width:185px}}
+@media(max-width:560px){.brand.official-brand{width:171px}.official-brand-plaque{padding:4px 7px 5px}.footer-top .official-brand{width:168px}}
+@media(prefers-reduced-motion:reduce){.official-brand-plaque{transition:none;transform:none}}
