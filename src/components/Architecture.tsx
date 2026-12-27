@@ -74,6 +74,7 @@ export function Architecture({onInspect}:{onInspect:(node:NodeKey)=>void}) {
       <div className="tech-parts" role="group" aria-label="Inspect a technology">{current.items.map(key=><button key={key} aria-pressed={selected===key} onClick={()=>setSelected(key)}>{nodes[key].label}</button>)}</div>
       <div className="tech-explanation" aria-live="polite"><item.icon size={27} strokeWidth={1.3}/><span className="little-label">{item.group}</span><h3>{item.name}</h3><p>{item.description}</p></div>
       <button className="text-link" onClick={()=>onInspect(selected)}>Locate in the energy-flow map <ArrowUpRight size={15}/></button>
+      {layer === 1 && <a className="text-link mt-3" href="https://orayah-asi-dashboard.vercel.app" target="_blank" rel="noopener noreferrer">ASI Energy Dashboard <ArrowUpRight size={15} aria-hidden="true"/></a>}
     </div></div><p className="engineering-note">Proposed technologies. Equipment ratings, isolation, software behavior, and protection require engineering validation.</p>
   </div></section>
 }

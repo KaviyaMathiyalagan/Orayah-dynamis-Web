@@ -78,6 +78,7 @@ function App() {
         <Hero onSystem={openSystem}/>
         <ProblemDetails/>
         <Solution visual={<ModelPlate view="ecosystem"/>}/>
+        <div className="page-shell"><a className="text-link py-4" href="https://orayah-asi-dashboard.vercel.app" target="_blank" rel="noopener noreferrer">ASI Energy Dashboard <span aria-hidden="true">↗</span></a></div>
         <Process step={step} setStep={selectStep} flow={<Diagram selected={node} onSelect={setNode} onExpand={() => setDialog({ kind: 'architecture' })}/>}/>
         <Systems onSelect={openSystem}/>
         <Architecture onInspect={key => { setNode(key); goTo('flow-map') }}/>
